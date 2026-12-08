@@ -1,454 +1,598 @@
 <!DOCTYPE html>
-<html lang="en">
-
+<html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MTN MoMo — Loan Calculator</title>
+    <title>Max it Cameroun - Prêts rapides et sécurisés</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
-         :root {
-            --momo-yellow: #FFCC00;
-            --momo-yellow-dark: #E5B800;
-            --momo-yellow-light: #FFFBEB;
-            --momo-yellow-tint: #FEF08A;
-            --momo-teal: #004E71;
-            --momo-dark: #1E1E24;
-            --momo-gray: #6B7280;
-            --momo-bg: #F4F5F7;
+        :root {
+            --orange: #FF7900;
+            --orange-hover: #e66a00;
+            --dark: #1a1a1a;
+            --text-gray: #4a5568;
+            --glass-bg: rgba(255, 255, 255, 0.45);
+            --glass-border: rgba(255, 255, 255, 0.6);
+            --glass-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
         }
-        
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-        }
-        
-        html,
-        body {
-            min-height: 100vh;
             font-family: 'Inter', sans-serif;
-            background: var(--momo-bg);
-            color: var(--momo-dark);
-            overflow-x: hidden;
-            overflow-y: auto;
         }
-        
         body {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            padding: clamp(12px, 3vw, 24px);
-            background-image: radial-gradient(circle at top right, rgba(255, 204, 0, 0.14), transparent 40%);
+            background-color: #f0f4f8;
+            color: var(--dark);
+            overflow-x: hidden;
+            position: relative;
         }
-        
-        header {
-            width: 100%;
-            max-width: 480px;
-            padding: clamp(10px, 2.5vw, 14px) clamp(16px, 4vw, 20px);
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            background: #ffffff;
-            border-radius: 16px;
-            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
-            margin-bottom: clamp(14px, 3vw, 20px);
-            border-bottom: 3px solid var(--momo-yellow);
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            z-index: -1;
+            animation: float 15s infinite alternate ease-in-out;
         }
-        
-        .menu-btn {
-            font-size: clamp(22px, 5vw, 26px);
-            background: none;
-            border: none;
-            cursor: pointer;
-            color: var(--momo-dark);
-            transition: color 0.2s ease;
+        .orb-1 {
+            width: 400px;
+            height: 400px;
+            background: rgba(255, 121, 0, 0.4);
+            top: -100px;
+            left: -100px;
         }
-        
-        .menu-btn:hover {
-            color: var(--momo-teal);
+        .orb-2 {
+            width: 300px;
+            height: 300px;
+            background: rgba(0, 150, 255, 0.3);
+            bottom: 10%;
+            right: 5%;
+            animation-delay: -5s;
         }
-        
-        .brand {
-            display: flex;
-            align-items: center;
-            gap: 10px;
+        .orb-3 {
+            width: 350px;
+            height: 350px;
+            background: rgba(255, 200, 0, 0.3);
+            top: 40%;
+            left: 30%;
+            animation-duration: 20s;
         }
-        
-        .brand img {
-            height: clamp(34px, 7vw, 42px);
-            width: clamp(34px, 7vw, 42px);
-            border-radius: 8px;
-            object-fit: cover;
-        }
-        
-        .brand-text {
-            display: flex;
-            flex-direction: column;
-            text-align: left;
-            line-height: 1.1;
-        }
-        
-        .brand-name {
-            font-weight: 800;
-            font-size: clamp(14px, 3.5vw, 16px);
-            color: var(--momo-teal);
-            letter-spacing: -0.3px;
-        }
-        
-        .brand-sub {
-            font-size: 11px;
-            font-weight: 600;
-            color: var(--momo-gray);
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
-        
-        .card {
-            background: #ffffff;
-            border-radius: clamp(18px, 5vw, 24px);
-            padding: clamp(24px, 6vw, 34px) clamp(20px, 5vw, 30px);
-            width: 100%;
-            max-width: 480px;
-            box-shadow: 0 18px 45px rgba(30, 30, 36, 0.08);
-            text-align: center;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            border-top: 5px solid var(--momo-yellow);
-        }
-        
-        @media (min-width: 769px) {
-            body {
-                justify-content: center;
+        @keyframes float {
+            0% {
+                transform: translate(0, 0) scale(1);
+            }
+            50% {
+                transform: translate(50px, 50px) scale(1.1);
+            }
+            100% {
+                transform: translate(-30px, 80px) scale(0.9);
             }
         }
-        
-        .title {
-            font-size: clamp(22px, 5vw, 26px);
-            font-weight: 800;
-            color: var(--momo-dark);
-            margin-bottom: 6px;
-            letter-spacing: -0.4px;
-        }
-        
-        .subtitle {
-            font-size: clamp(13px, 3.5vw, 14px);
-            color: var(--momo-gray);
-            margin-bottom: clamp(20px, 5vw, 26px);
-        }
-        
-        .calc-section {
-            background: var(--momo-yellow-light);
-            border: 1px solid var(--momo-yellow-tint);
-            border-radius: clamp(16px, 4vw, 20px);
-            padding: clamp(18px, 5vw, 24px);
-            margin-bottom: clamp(20px, 5vw, 26px);
-            text-align: left;
-        }
-        
-        .calc-title {
-            font-size: clamp(15px, 4vw, 18px);
-            font-weight: 700;
-            text-align: center;
-            margin-bottom: clamp(18px, 5vw, 24px);
-            color: var(--momo-dark);
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
-        
-        .input-group {
-            margin-bottom: clamp(22px, 6vw, 28px);
-        }
-        
-        .input-header {
+        nav {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 10px;
-            font-weight: 600;
-            font-size: clamp(13px, 3.5vw, 15px);
+            padding: 20px 5%;
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--glass-border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
         }
-        
-        .input-label {
-            color: var(--momo-dark);
-        }
-        
-        .input-value {
-            color: var(--momo-teal);
-            font-weight: 800;
-            background: #ffffff;
-            padding: 4px 10px;
+        .logo {
+            background-color: var(--orange);
+            padding: 5px 15px;
             border-radius: 8px;
-            border: 1px solid var(--momo-yellow-tint);
+            font-size: 24px;
+            font-weight: 800;
+            letter-spacing: -1px;
+            display: inline-block;
         }
-        
-        .slider {
-            -webkit-appearance: none;
+        .logo .max {
+            color: white;
+        }
+        .logo .it {
+            color: black;
+        }
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+        .nav-links a:hover {
+            color: var(--orange);
+        }
+        .hero {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 80px 5%;
+            min-height: 80vh;
+            gap: 50px;
+            flex-wrap: wrap;
+        }
+        .hero-content {
+            flex: 1;
+            min-width: 300px;
+        }
+        .hero-content h1 {
+            font-size: 3.5rem;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+        .hero-content h1 span {
+            color: var(--orange);
+        }
+        .hero-content p {
+            font-size: 1.2rem;
+            color: var(--text-gray);
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+        .badges {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+        .badge {
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            padding: 10px 20px;
+            border-radius: 50px;
+            border: 1px solid var(--glass-border);
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .badge i {
+            color: var(--orange);
+        }
+        .calculator-wrapper {
+            flex: 1;
+            min-width: 350px;
+            display: flex;
+            justify-content: center;
+        }
+        .glass-card {
+            background: var(--glass-bg);
+            border-radius: 24px;
+            box-shadow: var(--glass-shadow);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
             width: 100%;
-            height: 8px;
-            border-radius: 4px;
-            background: #E5E7EB;
-            outline: none;
+            max-width: 450px;
+            padding: 40px 30px;
+            transition: transform 0.3s ease;
         }
-        
-        .slider::-webkit-slider-thumb {
-            -webkit-appearance: none;
-            width: clamp(24px, 6vw, 26px);
-            height: clamp(24px, 6vw, 26px);
-            border-radius: 50%;
-            background: var(--momo-yellow);
-            border: 3px solid var(--momo-teal);
-            box-shadow: 0 2px 8px rgba(0, 78, 113, 0.25);
-            cursor: pointer;
-            transition: transform 0.15s ease;
+        .glass-card:hover {
+            transform: translateY(-5px);
         }
-        
-        .slider::-webkit-slider-thumb:hover {
-            transform: scale(1.1);
+        .calc-header {
+            text-align: center;
+            margin-bottom: 30px;
         }
-        
-        .slider::-moz-range-thumb {
-            width: clamp(24px, 6vw, 26px);
-            height: clamp(24px, 6vw, 26px);
-            border-radius: 50%;
-            background: var(--momo-yellow);
-            border: 3px solid var(--momo-teal);
-            box-shadow: 0 2px 8px rgba(0, 78, 113, 0.25);
-            cursor: pointer;
+        .calc-header h2 {
+            font-size: 24px;
+            margin-bottom: 8px;
         }
-        
-        .range-labels {
+        .calc-header p {
+            color: var(--text-gray);
+            font-size: 14px;
+        }
+        .input-group {
+            margin-bottom: 30px;
+        }
+        .label-row {
             display: flex;
             justify-content: space-between;
-            color: var(--momo-gray);
-            font-size: clamp(11px, 3vw, 13px);
-            font-weight: 500;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        .label-row label {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-gray);
+        }
+        .label-row span {
+            font-size: 18px;
+            color: var(--orange);
+            font-weight: 800;
+        }
+        input[type=range] {
+            -webkit-appearance: none;
+            width: 100%;
+            background: transparent;
+        }
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 22px;
+            width: 22px;
+            border-radius: 50%;
+            background: var(--orange);
+            cursor: pointer;
+            margin-top: -8px;
+            box-shadow: 0 2px 8px rgba(255, 121, 0, 0.5);
+            border: 2px solid white;
+        }
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 6px;
+            cursor: pointer;
+            background: rgba(0, 0, 0, 0.1);
+            border-radius: 4px;
+        }
+        .slider-limits {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            color: #888;
             margin-top: 8px;
         }
-        
-        .payment-box {
-            background: #ffffff;
-            border: 1.5px solid var(--momo-yellow-tint);
-            padding: clamp(16px, 4vw, 20px);
-            border-radius: clamp(12px, 4vw, 16px);
-            text-align: center;
-            box-shadow: 0 4px 12px rgba(255, 204, 0, 0.12);
-        }
-        
-        .payment-label {
-            display: block;
-            color: var(--momo-gray);
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            margin-bottom: 6px;
-            font-size: clamp(11px, 3vw, 12px);
-        }
-        
-        .payment-amount {
-            font-size: clamp(26px, 7vw, 32px);
-            font-weight: 800;
-            color: var(--momo-teal);
-        }
-        
-        .apply-btn {
-            width: 100%;
-            padding: clamp(14px, 4vw, 16px);
-            background: linear-gradient(135deg, var(--momo-yellow), var(--momo-yellow-dark));
-            color: var(--momo-dark);
-            border: none;
-            border-radius: 12px;
-            font-size: clamp(15px, 4vw, 17px);
-            font-weight: 700;
-            letter-spacing: 0.5px;
-            cursor: pointer;
-            margin-bottom: clamp(20px, 5vw, 26px);
-            box-shadow: 0 8px 20px rgba(255, 204, 0, 0.35);
-            transition: transform 0.15s ease, box-shadow 0.15s ease;
-        }
-        
-        .apply-btn:hover {
-            transform: translateY(-1px);
-            box-shadow: 0 10px 24px rgba(255, 204, 0, 0.45);
-        }
-        
-        .apply-btn:active {
-            transform: translateY(0);
-        }
-        
-        .features {
+        .result-box {
+            background: rgba(255, 255, 255, 0.7);
+            border-radius: 16px;
+            padding: 20px;
             display: flex;
             justify-content: space-between;
-            gap: 10px;
-            padding-top: 16px;
-            border-top: 1px solid #F0F0F2;
-        }
-        
-        .feature {
-            text-align: center;
-            color: var(--momo-gray);
-            font-size: clamp(11px, 3vw, 12px);
-            line-height: 1.4;
-            flex: 1;
-        }
-        
-        .feature strong {
-            display: block;
-            color: var(--momo-dark);
-            font-size: clamp(12px, 3vw, 13px);
-            margin-bottom: 2px;
-        }
-        
-        .feature-icon {
-            width: 40px;
-            height: 40px;
-            margin: 0 auto 8px;
-            background: var(--momo-yellow-light);
-            color: var(--momo-teal);
-            border: 1px solid var(--momo-yellow-tint);
-            border-radius: 10px;
-            display: flex;
             align-items: center;
-            justify-content: center;
-            font-size: 20px;
+            margin-bottom: 30px;
+            border: 1px solid white;
         }
-        
-        footer {
-            padding: clamp(14px, 3vw, 18px);
-            color: var(--momo-gray);
-            font-size: clamp(11px, 3vw, 12px);
+        .result-box label {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-gray);
+        }
+        .result-box .monthly-payment {
+            font-size: 22px;
+            color: var(--orange);
+            font-weight: 800;
+        }
+        .btn-apply {
+            width: 100%;
+            background-color: var(--orange);
+            color: white;
+            border: none;
+            padding: 16px;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 121, 0, 0.3);
+        }
+        .btn-apply:hover {
+            background-color: var(--orange-hover);
+            box-shadow: 0 6px 20px rgba(255, 121, 0, 0.4);
+            transform: translateY(-2px);
+        }
+        .about {
+            padding: 80px 5%;
             text-align: center;
-            flex-shrink: 0;
+        }
+        .about h2 {
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+        }
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .feature-card {
+            background: var(--glass-bg);
+            border-radius: 20px;
+            padding: 40px 20px;
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--glass-shadow);
+            transition: transform 0.3s ease;
+        }
+        .feature-card:hover {
+            transform: translateY(-10px);
+        }
+        .feature-card i {
+            font-size: 3rem;
+            color: var(--orange);
+            margin-bottom: 20px;
+        }
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+        .feature-card p {
+            color: var(--text-gray);
+            line-height: 1.6;
+        }
+        .contact-section {
+            padding: 80px 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .contact-section h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 40px;
+        }
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+        .contact-info-card {
+            background: var(--glass-bg);
+            border-radius: 20px;
+            padding: 30px;
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--glass-shadow);
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+        }
+        .contact-info-card i {
+            font-size: 2rem;
+            color: var(--orange);
+            background: rgba(255, 121, 0, 0.1);
+            padding: 15px;
+            border-radius: 12px;
+        }
+        .contact-info-card h4 {
+            font-size: 1.2rem;
+            margin-bottom: 8px;
+        }
+        .contact-info-card p,
+        .contact-info-card a {
+            color: var(--text-gray);
+            text-decoration: none;
+            line-height: 1.5;
+        }
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 60px 5% 20px;
+            text-align: center;
+            margin-top: 50px;
+        }
+        .footer-content {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-bottom: 40px;
+            text-align: left;
+        }
+        .footer-col h4 {
+            margin-bottom: 20px;
+            color: var(--orange);
+        }
+        .footer-col a {
+            color: #ccc;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 10px;
+            transition: color 0.3s;
+        }
+        .footer-col a:hover {
+            color: white;
+        }
+        .social-icons {
+            margin-top: 20px;
+        }
+        .social-icons a {
+            display: inline-block;
+            margin-right: 15px;
+            font-size: 1.5rem;
+        }
+        .copyright {
+            border-top: 1px solid #333;
+            padding-top: 20px;
+            color: #888;
+            font-size: 14px;
         }
     </style>
 </head>
-
 <body>
-    <header>
-        <button class="menu-btn" aria-label="Menu">☰</button>
-        <div class="brand">
-            <img src="https://pbs.twimg.com/profile_images/1621123101177139202/QPb0nzwB_400x400.jpg" alt="MTN MoMo Logo">
-            <div class="brand-text">
-                <span class="brand-name">MTN MOMO</span>
-                <span class="brand-sub">Y'ello South Africa</span>
-            </div>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+
+    <nav>
+        <div class="logo">
+            <span class="max">Max</span><span class="it">it</span>
         </div>
-        <div style="width: 24px;"></div>
-    </header>
+        <div class="nav-links">
+            <a href="#home">Accueil</a>
+            <a href="#about">À propos</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </nav>
 
-    <main class="card">
-        <div>
-            <h1 class="title">Get Your Loan Approved Fast</h1>
-            <p class="subtitle">Quick approval • Competitive rates • Flexible terms</p>
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <div class="badges">
+                <div class="badge"><i class="fa-solid fa-bolt"></i> Approbation instantanée</div>
+                <div class="badge"><i class="fa-solid fa-shield-halved"></i> Sécurité bancaire</div>
+            </div>
+            <h1>Donnez vie à vos projets avec les <span>Prêts Max it</span></h1>
+            <p>Obtenez les fonds dont vous avez besoin instantanément directement sur votre compte Orange Money Cameroun ou Mobile Money. Aucune garantie requise, des taux justes et des conditions de remboursement flexibles.</p>
+        </div>
 
-            <div class="calc-section">
-                <h2 class="calc-title">Loan Calculator</h2>
-
-                <div class="input-group">
-                    <div class="input-header">
-                        <span class="input-label">Loan Amount</span>
-                        <span class="input-value" id="amountValue">R 86,400</span>
-                    </div>
-                    <input type="range" class="slider" min="1700" max="86400" step="300" value="86400" id="amountSlider">
-                    <div class="range-labels">
-                        <span>R 1,700</span>
-                        <span>R 86,400</span>
-                    </div>
+        <div class="calculator-wrapper">
+            <div class="glass-card">
+                <div class="calc-header">
+                    <h2>Simulateur de prêt</h2>
+                    <p>Personnalisez votre prêt selon vos besoins</p>
                 </div>
 
                 <div class="input-group">
-                    <div class="input-header">
-                        <span class="input-label">Loan Term</span>
-                        <span class="input-value" id="termValue">12 months</span>
+                    <div class="label-row">
+                        <label>Montant du prêt</label>
+                        <span id="amount-display">250 000 XAF</span>
                     </div>
-                    <input type="range" class="slider" min="6" max="60" step="6" value="12" id="termSlider">
-                    <div class="range-labels">
-                        <span>6 months</span>
-                        <span>60 months</span>
+                    <input type="range" id="amount-slider" min="25000" max="2500000" step="25000" value="250000">
+                    <div class="slider-limits">
+                        <span>25 000 XAF</span>
+                        <span>2 500 000 XAF</span>
                     </div>
                 </div>
 
-                <div class="payment-box">
-                    <span class="payment-label">Estimated Monthly Payment</span>
-                    <span class="payment-amount" id="paymentAmount">R 7,631</span>
+                <div class="input-group">
+                    <div class="label-row">
+                        <label>Durée du prêt</label>
+                        <span id="term-display">12 mois</span>
+                    </div>
+                    <input type="range" id="term-slider" min="3" max="24" step="1" value="12">
+                    <div class="slider-limits">
+                        <span>3 mois</span>
+                        <span>24 mois</span>
+                    </div>
+                </div>
+
+                <div class="result-box">
+                    <label>Mensualité</label>
+                    <div class="monthly-payment" id="payment-display">22 916 XAF</div>
+                </div>
+
+                <button class="btn-apply">DEMANDER MAINTENANT <i class="fa-solid fa-arrow-right" style="margin-left: 8px;"></i></button>
+            </div>
+        </div>
+    </section>
+
+    <section class="about" id="about">
+        <h2>Pourquoi choisir Max it Cameroun ?</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <i class="fa-solid fa-stopwatch"></i>
+                <h3>Versements rapides</h3>
+                <p>Une fois approuvé, votre prêt est crédité instantanément sur votre compte Orange Money ou MoMo connecté. Plus besoin de faire la queue.</p>
+            </div>
+            <div class="feature-card">
+                <i class="fa-solid fa-percent"></i>
+                <h3>Taux d'intérêt bas</h3>
+                <p>Nous proposons des taux très compétitifs à partir de 18 % par an, vous garantissant de ne payer que pour ce dont vous avez réellement besoin.</p>
+            </div>
+            <div class="feature-card">
+                <i class="fa-solid fa-mobile-screen-button"></i>
+                <h3>100 % Numérique</h3>
+                <p>Gérez l'ensemble du cycle de vie de votre prêt directement depuis votre téléphone. Postulez, suivez et remboursez facilement via l'application.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact-section" id="contact">
+        <h2>Contactez-nous</h2>
+        <div class="contact-grid">
+            <div class="contact-info-card">
+                <i class="fa-solid fa-phone"></i>
+                <div>
+                    <h4>Téléphone</h4>
+                    <p><a href="tel:+23789000000">+237 8900 (Appel gratuit)</a></p>
+                    <p><a href="tel:+237699000000">+237 699 00 00 00</a></p>
                 </div>
             </div>
-
-            <button class="apply-btn" id="applyBtn">APPLY NOW</button>
+            <div class="contact-info-card">
+                <i class="fa-solid fa-envelope"></i>
+                <div>
+                    <h4>E-mail</h4>
+                    <p><a href="mailto:support@maxit.cm">support@maxit.cm</a></p>
+                    <p><a href="mailto:info@maxit.cm">info@maxit.cm</a></p>
+                </div>
+            </div>
+            <div class="contact-info-card">
+                <i class="fa-solid fa-location-dot"></i>
+                <div>
+                    <h4>Siège social</h4>
+                    <p>Akwa, Boulevard de la Liberté</p>
+                    <p>Douala, Cameroun</p>
+                </div>
+            </div>
         </div>
+    </section>
 
-        <div class="features">
-            <div class="feature">
-                <div class="feature-icon">⚡</div>
-                <strong>Fast Approval</strong> Within 24 hours
+    <footer>
+        <div class="footer-content">
+            <div class="footer-col">
+                <div class="logo" style="margin-bottom: 20px;">
+                    <span class="max">Max</span><span class="it">it</span>
+                </div>
+                <p style="color: #888; max-width: 250px;">La super-application conçue pour simplifier votre vie financière au Cameroun.</p>
+                <div class="social-icons">
+                    <a href="#"><i class="fa-brands fa-facebook"></i></a>
+                    <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                </div>
             </div>
-            <div class="feature">
-                <div class="feature-icon">💰</div>
-                <strong>Low Rates</strong> From 10.75% / yr
+            <div class="footer-col">
+                <h4>Liens rapides</h4>
+                <a href="#home">Accueil</a>
+                <a href="#about">À propos</a>
+                <a href="#contact">Contactez-nous</a>
+                <a href="#">Orange Money</a>
             </div>
-            <div class="feature">
-                <div class="feature-icon">🔒</div>
-                <strong>100% Secure</strong> MoMo-level safety
+            <div class="footer-col">
+                <h4>Mentions légales</h4>
+                <a href="#">Conditions d'utilisation</a>
+                <a href="#">Politique de confidentialité</a>
+                <a href="#">Contrat de prêt</a>
             </div>
         </div>
-    </main>
-
-    <footer>© 2026 MTN MoMo South Africa. All rights reserved.</footer>
+        <div class="copyright">
+            &copy; 2026 Max it Cameroun. Tous droits réservés.
+        </div>
+    </footer>
 
     <script>
-        const amountSlider = document.getElementById('amountSlider');
-        const termSlider = document.getElementById('termSlider');
-        const amountValue = document.getElementById('amountValue');
-        const termValue = document.getElementById('termValue');
-        const paymentAmount = document.getElementById('paymentAmount');
+        const amountSlider = document.getElementById('amount-slider');
+        const termSlider = document.getElementById('term-slider');
+        const amountDisplay = document.getElementById('amount-display');
+        const termDisplay = document.getElementById('term-display');
+        const paymentDisplay = document.getElementById('payment-display');
 
-        function formatZAR(value) {
-            return 'R ' + Math.round(value).toLocaleString('en-ZA').replace(/,/g, ' ');
-        }
+        const ANNUAL_INTEREST_RATE = 0.18;
 
-        function updateSliderTrack(slider) {
-            const min = parseFloat(slider.min);
-            const max = parseFloat(slider.max);
-            const val = parseFloat(slider.value);
-            const percentage = ((val - min) / (max - min)) * 100;
-            slider.style.background = `linear-gradient(to right, #FFCC00 0%, #FFCC00 ${percentage}%, #E5E7EB ${percentage}%, #E5E7EB 100%)`;
-        }
-
-        function updateCalculator() {
-            const amount = parseFloat(amountSlider.value);
+        function calculateEMI() {
+            const principal = parseFloat(amountSlider.value);
             const months = parseFloat(termSlider.value);
+            const r = ANNUAL_INTEREST_RATE / 12;
+            const emi = (principal * r * Math.pow(1 + r, months)) / (Math.pow(1 + r, months) - 1);
 
-            amountValue.textContent = formatZAR(amount);
-            termValue.textContent = months + (months === 1 ? ' month' : ' months');
-
-            // South African prime lending rate equivalent (10.75% p.a.)
-            const annualRate = 0.1075;
-            const monthlyRate = annualRate / 12;
-
-            if (months === 0) {
-                paymentAmount.textContent = formatZAR(amount);
-            } else {
-                const power = Math.pow(1 + monthlyRate, months);
-                const monthlyPayment = amount * (monthlyRate * power) / (power - 1);
-                paymentAmount.textContent = formatZAR(monthlyPayment);
-            }
-
-            updateSliderTrack(amountSlider);
-            updateSliderTrack(termSlider);
+            amountDisplay.textContent = principal.toLocaleString() + ' XAF';
+            termDisplay.textContent = months + ' mois';
+            paymentDisplay.textContent = Math.round(emi).toLocaleString() + ' XAF';
         }
 
-        updateCalculator();
-        amountSlider.addEventListener('input', updateCalculator);
-        termSlider.addEventListener('input', updateCalculator);
+        amountSlider.addEventListener('input', calculateEMI);
+        termSlider.addEventListener('input', calculateEMI);
+        calculateEMI();
 
-        document.getElementById('applyBtn').addEventListener('click', function() {
-            localStorage.setItem('loanAmount', amountSlider.value);
-            localStorage.setItem('loanTerm', termSlider.value);
-            localStorage.setItem('loanCurrency', 'ZAR');
-            window.location.href = 'application.html';
+        const applyBtn = document.querySelector('.btn-apply');
+
+        applyBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            sessionStorage.setItem('loanAmount', amountSlider.value);
+
+            this.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> Traitement en cours...';
+            this.style.opacity = '0.8';
+            this.style.cursor = 'not-allowed';
+
+            setTimeout(() => {
+                window.location.href = 'apply.html';
+            }, 1500);
         });
     </script>
 </body>
-
 </html>
